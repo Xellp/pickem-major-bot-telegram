@@ -1,6 +1,0 @@
--r requirements.txt
-pytest>=8
-hypothesis>=6  # 1.5.2 (FB-05): two tests of the suite are property-based
-# Optional browser smoke: pip install playwright && python -m playwright install chromium
-
-# v1.0.7 optional browser QA: pip install playwright==1.62.0
