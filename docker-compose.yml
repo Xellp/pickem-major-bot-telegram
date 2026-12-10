@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ./major.json:/app/major.json:ro
+    # Порт нужен, только если Mini App открывается через ваш домен (WEBAPP_URL):
+    # ports:
+    #   - "8080:8080"
+
+  # Если HLTV блокирует запросы с сервера — раскомментируйте и добавьте в .env:
+  # FLARESOLVERR_URL=http://flaresolverr:8191
+  # flaresolverr:
+  #   image: ghcr.io/flaresolverr/flaresolverr:latest
+  #   restart: unless-stopped
