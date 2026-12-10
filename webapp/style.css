@@ -485,17 +485,21 @@ button.pr:hover { background: var(--surface-raised); }
 .champ .ic { width: 30px; height: 30px; color: var(--accent); }
 .champ b { display: block; font-size: 20px; line-height: 26px; margin: 4px 0 2px; overflow-wrap: anywhere; }
 .champ.won { border-style: solid; background: color-mix(in srgb, var(--accent) 8%, var(--surface-panel)); border-color: color-mix(in srgb, var(--accent) 40%, var(--border-subtle)); }
-.chal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 12px; }
+.chal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 3px 0 12px; }
 /* 1.5.4 patch (Xel's picture, «1/7 и зачёт в одном блоке с выравниванием по центру и по краям»): under
-   «Мой счёт в плей-офф» one row: the score at the left edge, «Зачётов» at the right edge, both centred on
-   the row. Before, the pill sat at the bottom of the head and touched the «Чемпион» card. «/7» keeps the
-   row as tall as the big digit (its own 44px line made the row taller and the pill sat below the digit). */
-.playoff-score .score-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; }
+   «Мой счёт в плей-офф» one row: the score at the left edge, «Зачётов» at the right edge, the pill centred
+   on the big digit. Before, the pill sat at the bottom of the head and touched the «Чемпион» card.
+   The score and the pill share the text baseline and the pill is raised by half the difference of their
+   digit heights (10px at 40px, 8.5px at 36px): digits stand on the baseline in every system font, while
+   the middle of a line box does not (Segoe UI: 2.6px lower than the digit's middle). No row gap: the label
+   stays on its old 22px line right above the score, and «/7» no longer makes the row taller. */
+.playoff-score .score-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: baseline; }
 .playoff-score .score-head > div:first-child { display: contents; }
-.playoff-score .score-head .muted { grid-column: 1 / -1; }
+.playoff-score .score-head .muted { grid-column: 1 / -1; line-height: 20px; padding-top: 2px; }
 .playoff-score .score-head .score-k { grid-column: 1; grid-row: 2; }
-.playoff-score .score-head > .pill { grid-column: 2; grid-row: 2; justify-self: end; }
+.playoff-score .score-head > .pill { grid-column: 2; grid-row: 2; justify-self: end; position: relative; top: -10px; }
 .playoff-score .score-k small { line-height: 1; }
+@media (max-width: 360px) { .playoff-score .score-head > .pill { top: -8.5px; } }
 .chal > div { background: var(--surface-panel); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 10px 6px; text-align: center; font-size: 12px; line-height: 16px; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .chal b { font-size: 22px; line-height: 28px; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .chal .ok { border-color: color-mix(in srgb, var(--success) 45%, var(--border-subtle)); }

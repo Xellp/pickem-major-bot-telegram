@@ -2862,9 +2862,10 @@
           logo(teamOf(o.st, name), 'sm') + '<span class="name">' + esc(name) + '</span><span class="ck" aria-hidden="true">' + (isPick ? icon('check') : '') + '</span></button>';
       }
       // 1.5.4 patch (Xel: «достаточно одной галочки»): the winner's check only where «ваш пик ✓» is not already
-      // on the row; on the row of the player's pick the word stays for screen readers.
+      // on the row; there the word stays for screen readers. A pick without its ✓ (no evaluation in the data)
+      // does not hide the winner.
       return '<div class="pr mrow' + (isWin ? ' win' : '') + (isLost ? ' lost' : '') + (isPick ? ' mine-row' : '') + '">' + logo(teamOf(o.st, name), 'sm') + '<span class="name">' + esc(name) + '</span>' +
-        (isWin ? (isPick ? '<span class="sr-only">Победитель</span>'
+        (isWin ? (isPick && o.mark === 'correct' ? '<span class="sr-only">Победитель</span>'
           : '<svg class="wm" viewBox="0 0 24 24" role="img" aria-label="Победитель" focusable="false">' + ICONS.check + '</svg>') : '') +
         '<span class="tagx">' + (isPick ? '<span class="mine">ваш пик' + mark(o.mark || 'pending') + '</span>' : '') + '</span></div>';
     }).join('');
