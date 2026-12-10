@@ -1,0 +1,77 @@
+{
+  "key": "pgl-singapore-2026",
+  "name": "PGL Major Singapore 2026",
+  "hltv_keywords": [
+    "singapore",
+    "major"
+  ],
+  "hltv_events": {
+    "stage1": "",
+    "stage2": "",
+    "stage3": "",
+    "playoffs": ""
+  },
+  "pass_threshold": 5,
+  "manual": {
+    "stage1": {
+      "teams": [],
+      "lock_at": "",
+      "results": []
+    },
+    "stage2": {
+      "teams": [],
+      "lock_at": "",
+      "results": []
+    },
+    "stage3": {
+      "teams": [],
+      "lock_at": "",
+      "results": []
+    },
+    "playoffs": {
+      "bracket": [],
+      "lock_at": "",
+      "results": []
+    }
+  },
+  "steam": {
+    "event_id": 27,
+    "aliases": {},
+    "group_kinds": {}
+  },
+  "_help": {
+    "key": "Уникальный ключ мажора. Пики хранятся под этим ключом. На следующий мажор поменяйте key, name и hltv_keywords.",
+    "hltv_keywords": "Слова, которые есть в адресе событий мажора на HLTV (https://www.hltv.org/events/1234/pgl-major-singapore-2026-stage-1). По ним бот сам найдёт Stage 1/2/3 и плей-офф.",
+    "hltv_events": "Можно указать события вручную: ссылку или id для каждой стадии. Если Stage 3 и плей-офф на HLTV — одно событие, укажите его в playoffs, а stage3 оставьте пустым. То же самое делает команда /setevent.",
+    "manual.teams": "Список команд стадии, если HLTV не отдаёт его (16 названий как на HLTV).",
+    "manual.lock_at": "Время закрытия приёма пиков, ISO-формат: 2026-12-02T10:00:00+08:00. Обычно не нужно: бот берёт время первого матча с HLTV.",
+    "manual.results": "Результаты вручную, если HLTV недоступен: [\"Vitality > MOUZ\", ...] — победитель слева.",
+    "playoffs.bracket": "Сетка плей-офф вручную, если автоматически определилась неверно: [[\"A\",\"B\"],[\"C\",\"D\"],[\"E\",\"F\"],[\"G\",\"H\"]] — ЧФ1..ЧФ4, победители ЧФ1 и ЧФ2 встречаются в ПФ1.",
+    "steam.event_id": "Номер события Pick'em в Steam (Valve). 0 — бот найдёт сам по hltv_keywords. Проверить: /steamcheck.",
+    "steam.aliases": "Если названия команд в Steam и на HLTV не сопоставились: {\"Название в Steam\": \"Название на HLTV\"}.",
+    "steam.group_kinds": "Редко нужно: если /steamcheck не понял группы 3-0/проход/0-3 — {\"<groupid>\": \"3-0\" | \"adv\" | \"0-3\"}."
+  },
+  "pandascore": {
+    "series_id": 11176,
+    "tournaments": {
+      "stage1": 22378,
+      "stage2": 22473,
+      "stage3": 22475,
+      "playoffs": 22476
+    },
+    "team_ids": {
+      "130564": "Falcons",
+      "133458": "BETBOOM",
+      "131505": "Aurora",
+      "3218": "Ninjas in Pyjamas",
+      "139565": "PARIVISION",
+      "3272": "The MongolZ",
+      "136955": "FUT",
+      "139562": "BC.Game",
+      "138988": "DENDELE",
+      "139563": "1win"
+    },
+    "match_ids": {},
+    "playoff_roles": {}
+  }
+}
